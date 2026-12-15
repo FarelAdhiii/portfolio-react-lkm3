@@ -1,0 +1,20 @@
+/* Dark theme — activated with data-theme="dark" on .main. */
+.main[data-theme="dark"] {
+  --outer-bg: #131313;
+  --surface: #232323;
+  --surface-border: #414141;
+  --surface-shadow: rgb(0 0 0 / 30%);
+  --text: #edf0e9;
+  --muted: #a3a3a3;
+  --border: #30382f;
+  --grid-line: #434343;
+  --glow-one: #6a6a6a;
+  --glow-two: #4a4431;
+  --accent: #42ca54;
+  --accent-border: #28551e;
+  --soft: #2d2d2d;
+  --card-bg: #252525;
+  --button-bg: #e6eee2;
+  --button-text: #282828;
+  --input-bg: #242424;
+}

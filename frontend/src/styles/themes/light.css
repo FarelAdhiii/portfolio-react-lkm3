@@ -1,0 +1,20 @@
+/* Light theme — portfolio surface defaults to white. */
+.main[data-theme="light"] {
+  --outer-bg: #eceeea;
+  --surface: #ffffff;
+  --surface-border: #e2e5df;
+  --surface-shadow: rgb(32 42 34 / 8%);
+  --text: #20251f;
+  --muted: #858b82;
+  --border: #eceee9;
+  --grid-line: #b8c2b7;
+  --glow-one: #c8d8c5;
+  --glow-two: #d9d2c2;
+  --accent: #66866a;
+  --accent-border: #b4c9b5;
+  --soft: #f3f5f1;
+  --card-bg: #fff;
+  --button-bg: #222820;
+  --button-text: #fff;
+  --input-bg: #fbfcfa;
+}
