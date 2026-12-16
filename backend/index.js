@@ -6,7 +6,22 @@ const jwt = require('jsonwebtoken');
 const { User, Project, Tech, Message } = require('./models');
 
 const app = express();
-app.use(cors());
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'http://localhost:5173',
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 const JWT_SECRET = process.env.JWT_SECRET || 'secret_key';
