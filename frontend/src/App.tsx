@@ -1,3 +1,4 @@
+import { API_URL } from "./config/api";
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "./context/AuthContext";
 import { LoginDropdown } from "./components/LoginDropdown";
@@ -87,7 +88,7 @@ useEffect(() => {
     setLoadingProjects(true);
     setProjectsError("");
     try {
-      const res = await fetch("http://localhost:5000/api/projects");
+      const res = await fetch(`${API_URL}/api/projects`);
       if (!res.ok) {
         throw new Error("Gagal memuat daftar proyek");
       }

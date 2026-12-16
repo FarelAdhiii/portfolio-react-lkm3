@@ -1,6 +1,7 @@
 import { useState, useEffect, type ChangeEvent, type FormEvent } from 'react';
 import { useAuth } from '../context/AuthContext';
 import type { Project, ContactMessage } from '../types';
+import { API_URL } from '../config/api';
 
 interface AdminDashboardProps {
   projects: Project[];
@@ -35,7 +36,7 @@ export const AdminDashboard = ({
 
   const fetchMessages = async () => {
     if (!token) return;
-    const res = await fetch('http://localhost:5000/api/messages', {
+    const res = await fetch(`${API_URL}/api/messages`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (res.ok) {
@@ -83,7 +84,7 @@ export const AdminDashboard = ({
       .map((item) => item.trim())
       .filter(Boolean);
 
-    const res = await fetch('http://localhost:5000/api/projects', {
+    const res = await fetch(`${API_URL}/api/projects`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -118,7 +119,7 @@ export const AdminDashboard = ({
 
   const handleDeleteProject = async (id?: number) => {
     if (!id) return;
-    const res = await fetch(`http://localhost:5000/api/projects/${id}`, {
+    const res = await fetch(`${API_URL}/api/projects/${id}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -128,7 +129,7 @@ export const AdminDashboard = ({
   };
 
   const handleDeleteMessage = async (id: number) => {
-    const res = await fetch(`http://localhost:5000/api/messages/${id}`, {
+    const res = await fetch(`${API_URL}/api/messages/${id}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });

@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { API_URL } from '../config/api';
 
 export const ContactForm = () => {
   const [name, setName] = useState<string>('');
@@ -29,7 +30,7 @@ export const ContactForm = () => {
     };
 
     try {
-      const res = await fetch('http://localhost:5000/api/messages', {
+      const res = await fetch(`${API_URL}/api/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
