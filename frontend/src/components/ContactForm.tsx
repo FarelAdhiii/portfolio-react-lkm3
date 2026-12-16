@@ -21,13 +21,29 @@ export const ContactForm = () => {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('Mengirim...');
+
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
+    };
+
     try {
       const res = await fetch('http://localhost:5000/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error();
+
+      const data = (await res.json().catch(() => null)) as
+        | { error?: string; message?: string }
+        | null;
+
+      if (!res.ok) {
+        setStatus(data?.error || data?.message || `Gagal mengirim pesan (${res.status}).`);
+        return;
+      }
+
       setStatus('Pesan berhasil terkirim!');
       setName('');
       setEmail('');

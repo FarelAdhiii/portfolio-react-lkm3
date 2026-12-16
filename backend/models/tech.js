@@ -13,11 +13,26 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  Tech.init({
-    name: DataTypes.STRING
-  }, {
+Tech.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      autoIncrement: true,
+      primaryKey: true,
+    },
+    name: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      unique: true,
+    },
+  },
+  {
     sequelize,
     modelName: 'Tech',
-  });
-  return Tech;
-};
+    tableName: 'tech',
+    underscored: true,
+    createdAt: 'created_at',
+    updatedAt: 'updated_at',
+  }
+);
+}

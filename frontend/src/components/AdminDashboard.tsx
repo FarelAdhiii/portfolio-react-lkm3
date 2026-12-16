@@ -22,12 +22,16 @@ export const AdminDashboard = ({
   const [demoUrl, setDemoUrl] = useState<string>('');
   const [techInput, setTechInput] = useState<string>('');
   const [feedback, setFeedback] = useState<string>('');
+  const [status, setStatus] = useState<string>('Completed');
 
-  const getProjectTechs = (project: Project): string[] =>
-    project.Techs?.map((t) => t.name) ??
-    project.Teches?.map((t) => t.name) ??
-    project.stack ??
-    [];
+  const getProjectTechs = (project: Project): string[] => {
+    const rawTechs =
+      project.techs ?? project.Techs ?? project.Teches ?? project.stack ?? [];
+
+    return rawTechs
+      .map((item) => (typeof item === 'string' ? item : item?.name))
+      .filter((name): name is string => Boolean(name));
+  };
 
   const fetchMessages = async () => {
     if (!token) return;
@@ -88,6 +92,7 @@ export const AdminDashboard = ({
       body: JSON.stringify({
         title,
         description,
+        status,
         image,
         github_url: githubUrl,
         demo_url: demoUrl || null,
@@ -98,9 +103,11 @@ export const AdminDashboard = ({
     if (res.ok) {
       setTitle('');
       setDescription('');
+      setImage('');
       setGithubUrl('');
       setDemoUrl('');
       setTechInput('');
+      setStatus('Completed');
       setFeedback('Proyek berhasil ditambahkan.');
       await onRefreshProjects();
     } else {
@@ -190,6 +197,19 @@ export const AdminDashboard = ({
               value={techInput}
               onChange={handleTechInputChange}
             />
+            <label className="field-label" htmlFor="project-status">
+              Status
+            </label>
+            <select
+              id="project-status"
+              className="input-control"
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+            >
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Archived">Archived</option>
+            </select>
             <button type="submit" className="btn-primary">
               Simpan Proyek
             </button>
@@ -201,11 +221,51 @@ export const AdminDashboard = ({
               return (
                 <div key={project.id ?? idx} className="admin-item">
                   <div>
-                    <strong>{project.title}</strong>
+                    <div className="admin-item-header">
+                      <strong>{project.title}</strong>
+                    </div>
                     <p>{project.description}</p>
+                    <div>
+                      <small>Status: {project.status || 'Completed'}</small>
+                    </div>
                     <small>
                       Techs: {techs.length > 0 ? techs.join(', ') : '-'}
                     </small>
+                    <div>
+                      <small>Image: {project.image || '-'}</small>
+                    </div>
+                    <div>
+                      <small>
+                        GitHub:{' '}
+                        {project.github_url ? (
+                          <a
+                            href={project.github_url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {project.github_url}
+                          </a>
+                        ) : (
+                          '-'
+                        )}
+                      </small>
+                    </div>
+                    <div>
+                      <small>
+                        Demo:{' '}
+                        {project.demo_url ? (
+                          <a
+                            href={project.demo_url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {project.demo_url}
+                          </a>
+                        ) : (
+                          '-'
+                        )}
+                      </small>
+                    </div>
                   </div>
                   {project.id && (
                     <button

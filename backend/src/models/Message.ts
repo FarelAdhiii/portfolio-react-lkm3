@@ -29,7 +29,8 @@ Message.init(
   {
     sequelize,
     tableName: 'messages',
+    timestamps: true,
     underscored: true,
-    updatedAt: false,
+    updatedAt: 'updated_at',
   }
 );

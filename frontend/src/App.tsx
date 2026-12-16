@@ -152,7 +152,14 @@ useEffect(() => {
           />
         ) : (
           <>
-            <section className="hero" id="home">
+          <section className="hero" id="home">
+              <img
+                src="/image/profil.jpeg"
+                alt=""
+                aria-hidden="true"
+                className="hero-banner-img"
+              />
+              <div className="hero-banner-scrim" aria-hidden="true" />
               <div className="hero-copy">
                 <span className="availability"><span /> Siswa Rekayasa Perangkat Lunak</span>
                 <p className="hero-kicker">GAME & WEB DEVELOPER</p>

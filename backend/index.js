@@ -55,17 +55,17 @@ app.get('/api/projects', async (req, res) => {
 
 app.post('/api/projects', authMiddleware, async (req, res) => {
   try {
-    const { title, description, image, github_url, demo_url, techNames } = req.body;
+    const { title, description, status, image, github_url, demo_url, techNames } = req.body;
     const project = await Project.create({
       user_id: req.user.id,
       title,
       description,
+      status: status || 'Completed',
       image,
       github_url,
-      demo_url: demo_url || null
+      demo_url: demo_url || null,
     });
 
-    // Find or create each tech tag & link to project
     if (Array.isArray(techNames) && techNames.length > 0) {
       const techInstances = await Promise.all(
         techNames.map(async (name) => {
@@ -73,11 +73,15 @@ app.post('/api/projects', authMiddleware, async (req, res) => {
           return tech;
         })
       );
-      await project.setTeches(techInstances); // Use setTechs if model pluralized as Techs
+      if (typeof project.setTeches === 'function') {
+        await project.setTeches(techInstances);
+      } else if (typeof project.setTechs === 'function') {
+        await project.setTechs(techInstances);
+      }
     }
 
     const fullProject = await Project.findByPk(project.id, {
-      include: [{ model: Tech, attributes: ['id', 'name'], through: { attributes: [] } }]
+      include: [{ model: Tech, attributes: ['id', 'name'], through: { attributes: [] } }],
     });
     res.status(201).json(fullProject);
   } catch (err) {

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Project } from "../types";
 
 interface ProjectCardProps {
@@ -5,6 +6,9 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const imageSrc = project.image?.trim() || "";
   const demoHref = project.demo_url || project.demoUrl || "";
   const sourceHref = project.github_url || project.sourceUrl || "";
   const techItems =
@@ -14,11 +18,26 @@ export function ProjectCard({ project }: ProjectCardProps) {
     project.stack ??
     [];
 
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imageSrc]);
+
+  const showThumbnail = Boolean(imageSrc && !imgFailed);
+
   return (
     <article className="project-card">
+      {showThumbnail && (
+        <div className="project-thumb">
+          <img
+            src={imageSrc}
+            alt={project.title}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+          />
+        </div>
+      )}
       <div className="project-card-top">
         {project.status && <span className="card-eyebrow">{project.status}</span>}
-        <span className="project-mark" aria-hidden="true">↗</span>
       </div>
       <h3>{project.title}</h3>
       {project.description && <p>{project.description}</p>}

@@ -69,7 +69,7 @@ module.exports = {
         title: 'Proyek kalkulator Axum',
         description:
           'Sebuah kalkulator sederhana yang dikembangkan menggunakan bahasa Rust dan framework Axum.',
-        status: 'Completed',
+        status: 'In Progress',
         image: '/image/axum.png',
         github_url: 'https://github.com/osc4rmk/axum-simplecalculator',
         demo_url: 'https://axum-calculator-production.up.railway.app',
